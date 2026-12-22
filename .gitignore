@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+
+# macOS
+.DS_Store
+
+# Generated data
+data/vector_store/
+data/images/
+
+# Editors
+.idea/
+.vscode/
