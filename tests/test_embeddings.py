@@ -1,17 +1,31 @@
-import requests
+from src.ollama_client import embed, chat
 
-response = requests.post(
-    "http://localhost:11434/api/embed",
-    json={
-        "model": "mxbai-embed-large",
-        "input": "Photosynthesis converts sunlight into chemical energy."
-    },
-    timeout=120,
-)
 
-response.raise_for_status()
+def main():
+    # Test embeddings
+    texts = [
+        "Sound is produced by vibrating objects.",
+        "Light travels through a vacuum.",
+    ]
 
-embedding = response.json()["embeddings"][0]
+    vectors = embed(texts)
 
-print("Embedding dimensions:", len(embedding))
-print("First five values:", embedding[:5])
+    print("Embedding test")
+    print("Number of vectors:", len(vectors))
+    print("Vector dimensions:", len(vectors[0]))
+
+    # Test chat generation
+    print("\nChat test")
+
+    answer = chat(
+        system="You are a helpful science tutor.",
+        user="Explain sound in two sentences.",
+    )
+
+    print("Qwen response:")
+    print(answer)
+
+
+if __name__ == "__main__":
+    main()
+
