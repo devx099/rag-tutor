@@ -15,7 +15,10 @@ CHAT_MODEL = "qwen3.5:9b"
 EMBEDDING_MODEL = "mxbai-embed-large"
 
 # RAG configuration
-CHUNK_SIZE = 500
-CHUNK_OVERLAP = 100
-TOP_K = 5
+# Chunking configuration (measured in words)
+CHUNK_SIZE = 140
+CHUNK_OVERLAP = 30
+TOP_K = 4
+
+SIMILARITY_THRESHOLD = 0.60
 

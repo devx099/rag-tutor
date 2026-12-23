@@ -1,31 +1,16 @@
-from src.ollama_client import embed, chat
+from src.document_processor import extract_document_blocks
+from src.chunker import chunk_blocks
+from src.embedding_manager import embed_chunks
+from src.config import DOCUMENTS_DIR
 
 
-def main():
-    # Test embeddings
-    texts = [
-        "Sound is produced by vibrating objects.",
-        "Light travels through a vacuum.",
-    ]
+blocks = extract_document_blocks(DOCUMENTS_DIR / "Sound.pdf")
+chunks = chunk_blocks(blocks)
 
-    vectors = embed(texts)
+embedded_chunks = embed_chunks(chunks)
 
-    print("Embedding test")
-    print("Number of vectors:", len(vectors))
-    print("Vector dimensions:", len(vectors[0]))
+print(f"Total chunks: {len(embedded_chunks)}")
+print(f"Embedding dimensions: {len(embedded_chunks[0]['embedding'])}")
 
-    # Test chat generation
-    print("\nChat test")
-
-    answer = chat(
-        system="You are a helpful science tutor.",
-        user="Explain sound in two sentences.",
-    )
-
-    print("Qwen response:")
-    print(answer)
-
-
-if __name__ == "__main__":
-    main()
-
+print("\nFirst embedding preview:")
+print(embedded_chunks[0]["embedding"][:10])
