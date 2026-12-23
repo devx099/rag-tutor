@@ -6,10 +6,9 @@ The project uses [Ollama](https://ollama.com/) to run the language and embedding
 
 ## Demo
 
-Demo recordings are being prepared. The repository's `demo/` folder is intended to contain:
+[**Watch the full project demonstration (Google Drive)**](https://drive.google.com/file/d/1HOCQRculV3dyyfimZziSQUD5fTQCgL7n/view?usp=sharing)
 
-- `showcase.mp4` — a short overview of the application.
-- `full-demo.mp4` — a longer walkthrough of the upload, retrieval, and question-answering workflow.
+The video demonstrates the complete workflow, including PDF upload, document processing, conceptual and numerical questions, source page references, and diagram retrieval.
 
 ## Features
 
