@@ -9,12 +9,20 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Generated data
+# Generated vector database
 data/vector_store/
-data/images/
+
+# Generated image embeddings
+data/images/embeddings.npy
+
+# Keep diagram assets and metadata, ignore other generated image data
+data/images/*
+!data/images/*.png
+!data/images/metadata.json
+
+# Local textbook (check redistribution permissions before publishing)
+data/documents/Sound.pdf
 
 # Editors
 .idea/
 .vscode/
-
-data/images/embeddings.npy

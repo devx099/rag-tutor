@@ -13,11 +13,16 @@ import json
 from fastapi.responses import FileResponse
 from src.config import IMAGES_DIR
 
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+
 app = FastAPI(
     title="RAG Tutor API",
     description="A textbook-based AI science tutor.",
     version="1.0.0",
 )
+
+STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 
 class QuestionRequest(BaseModel):
@@ -27,9 +32,7 @@ class QuestionRequest(BaseModel):
 
 @app.get("/")
 def home():
-    return {
-        "message": "RAG Tutor API is running."
-    }
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 @app.post("/api/chapters/upload")
@@ -90,7 +93,11 @@ def ask_question(request: QuestionRequest):
             "answer": result["answer"],
             "sources": result["sources"],
             "diagram": (
-                diagram["filename"] if diagram else None
+                {
+                    "filename": diagram["filename"],
+                    "url": f"/api/diagrams/{diagram['filename']}",
+                }
+                if diagram else None
             ),
         }
 
@@ -128,3 +135,10 @@ def get_diagram(filename: str):
         )
 
     return FileResponse(image_path)
+
+
+app.mount(
+    "/static",
+    StaticFiles(directory=STATIC_DIR),
+    name="static",
+)
