@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Tutor</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- KaTeX styles -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+    >
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>RAG Tutor</h1>
+            <p>Your AI-powered textbook tutor</p>
+        </header>
+
+        <section class="upload-section">
+            <h2>Upload a chapter</h2>
+
+            <form id="upload-form">
+                <input
+                    type="file"
+                    id="pdf-file"
+                    accept=".pdf,application/pdf"
+                    required
+                >
+                <button type="submit" id="upload-button">
+                    Upload and process
+                </button>
+            </form>
+
+            <p id="upload-status" class="status">
+                Upload a PDF to get started.
+            </p>
+        </section>
+
+        <section class="chat-section">
+            <h2>Ask your tutor</h2>
+
+            <div id="chat-messages" class="chat-messages">
+                <p class="placeholder">
+                    Your conversation will appear here.
+                </p>
+            </div>
+
+            <form id="question-form">
+                <input
+                    type="text"
+                    id="question-input"
+                    placeholder="Ask a question about your chapter..."
+                    required
+                    disabled
+                >
+                <button type="submit" id="ask-button" disabled>
+                    Ask
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Markdown parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+
+    <!-- HTML sanitization -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <!-- KaTeX math rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Application logic -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
