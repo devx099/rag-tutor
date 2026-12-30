@@ -8,7 +8,7 @@ The project uses [Ollama](https://ollama.com/) for locally running language and 
 
 ## Demo
 
-**[Watch all project demonstrations (Google Drive)](PASTE_GOOGLE_DRIVE_FOLDER_LINK_HERE)**
+**[Watch all project demonstrations (Google Drive)](https://drive.google.com/drive/folders/1wwC4g7fJ2QWv13fQmOUKZLli3EZmE3QO?usp=sharing)**
 
 The demonstration folder contains videos covering the application's document ingestion, retrieval, question-answering, and Google Drive synchronization workflows.
 
