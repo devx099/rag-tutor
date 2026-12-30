@@ -1,3 +1,6 @@
+from src.drive_sync import sync_drive
+from src.drive_answer_generator import generate_drive_answer
+
 from pathlib import Path
 from uuid import uuid4
 
@@ -29,6 +32,8 @@ class QuestionRequest(BaseModel):
     question: str
     topic_id: str = "sound"
 
+class DriveQuestionRequest(BaseModel):
+    question: str
 
 @app.get("/")
 def home():
@@ -136,6 +141,38 @@ def get_diagram(filename: str):
 
     return FileResponse(image_path)
 
+@app.post("/sync-drive")
+def sync_google_drive():
+    try:
+        result = sync_drive()
+
+        return {
+            "message": "Google Drive synchronization completed.",
+            **result,
+        }
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=str(error),
+        )
+
+
+@app.post("/ask")
+def ask_drive_question(request: DriveQuestionRequest):
+    try:
+        result = generate_drive_answer(request.question)
+
+        return {
+            "answer": result["answer"],
+            "sources": result["sources"],
+        }
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=str(error),
+        )
 
 app.mount(
     "/static",

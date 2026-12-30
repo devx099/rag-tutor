@@ -39,6 +39,7 @@ def chat(system: str, user: str) -> str:
                 {"role": "user", "content": user},
             ],
             "stream": False,
+            "think": False,
         },
         timeout=300,
     )
