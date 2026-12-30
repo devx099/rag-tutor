@@ -223,3 +223,188 @@ questionForm.addEventListener("submit", async (event) => {
         questionInput.focus();
     }
 });
+
+// Google Drive interface.
+const driveSyncButton = document.getElementById("drive-sync-button");
+const driveSyncStatus = document.getElementById("drive-sync-status");
+const driveQuestionForm = document.getElementById("drive-question-form");
+const driveQuestionInput = document.getElementById("drive-question-input");
+const driveAskButton = document.getElementById("drive-ask-button");
+const driveChatMessages = document.getElementById("drive-chat-messages");
+
+
+function addDriveMessage(label, content, className) {
+    const message = document.createElement("div");
+    message.className = `message ${className}`;
+
+    const heading = document.createElement("span");
+    heading.className = "message-label";
+    heading.textContent = label;
+
+    const text = document.createElement("div");
+    text.className = "answer-text";
+
+    if (className === "assistant-message") {
+        renderAssistantContent(text, content);
+    } else {
+        text.textContent = content;
+    }
+
+    message.append(heading, text);
+    driveChatMessages.appendChild(message);
+    driveChatMessages.scrollTop = driveChatMessages.scrollHeight;
+
+    return message;
+}
+
+
+async function readDriveResponse(response) {
+    const responseText = await response.text();
+
+    let data;
+
+    try {
+        data = JSON.parse(responseText);
+    } catch {
+        throw new Error(
+            `Invalid server response (HTTP ${response.status}).`
+        );
+    }
+
+    if (!response.ok) {
+        throw new Error(data.detail || "Request failed.");
+    }
+
+    return data;
+}
+
+
+function displayDriveSources(sources, message) {
+    if (!sources || sources.length === 0) {
+        return;
+    }
+
+    const heading = document.createElement("p");
+    heading.className = "sources";
+    heading.textContent = "Sources:";
+
+    const list = document.createElement("ul");
+    list.className = "sources";
+
+    for (const source of sources) {
+        const item = document.createElement("li");
+
+        const pages = source.pages && source.pages.length
+            ? ` (Pages: ${source.pages.join(", ")})`
+            : "";
+
+        item.textContent = `${source.file_name}${pages}`;
+        list.appendChild(item);
+    }
+
+    message.append(heading, list);
+}
+
+
+// Synchronize Google Drive documents.
+driveSyncButton.addEventListener("click", async () => {
+    driveSyncButton.disabled = true;
+    driveSyncStatus.textContent = "Synchronizing Google Drive...";
+
+    try {
+        const response = await fetch("/sync-drive", {
+            method: "POST",
+        });
+
+        const data = await readDriveResponse(response);
+
+        const indexed = data.indexed || [];
+        const unchanged = data.unchanged || [];
+        const skipped = data.skipped || [];
+        const removed = data.removed || [];
+        const updated = data.metadata_updated || [];
+
+        driveSyncStatus.textContent =
+            `Sync completed. ${data.total_drive_files} Drive files checked. ` +
+            `${indexed.length} indexed, ` +
+            `${unchanged.length} unchanged, ` +
+            `${updated.length} metadata updates, ` +
+            `${removed.length} removed, ` +
+            `${skipped.length} skipped. ` +
+            `${data.total_new_chunks} new chunks created.`;
+
+        if (skipped.length > 0) {
+            const details = skipped
+                .map(file => `${file.file_name}: ${file.reason}`)
+                .join(" | ");
+
+            driveSyncStatus.textContent += ` Skipped: ${details}`;
+        }
+
+    } catch (error) {
+        driveSyncStatus.textContent = `Sync failed: ${error.message}`;
+
+    } finally {
+        driveSyncButton.disabled = false;
+    }
+});
+
+
+// Ask questions about indexed Google Drive documents.
+driveQuestionForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const question = driveQuestionInput.value.trim();
+
+    if (!question) {
+        return;
+    }
+
+    addDriveMessage("You", question, "user-message");
+
+    driveQuestionInput.value = "";
+    driveQuestionInput.disabled = true;
+    driveAskButton.disabled = true;
+
+    const loadingMessage = addDriveMessage(
+        "Drive Tutor",
+        "Searching documents and generating an answer...",
+        "assistant-message"
+    );
+
+    try {
+        const response = await fetch("/ask", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ question }),
+        });
+
+        const data = await readDriveResponse(response);
+
+        loadingMessage.remove();
+
+        const answerMessage = addDriveMessage(
+            "Drive Tutor",
+            data.answer,
+            "assistant-message"
+        );
+
+        displayDriveSources(data.sources, answerMessage);
+
+    } catch (error) {
+        loadingMessage.remove();
+
+        addDriveMessage(
+            "Error",
+            error.message,
+            "assistant-message"
+        );
+
+    } finally {
+        driveQuestionInput.disabled = false;
+        driveAskButton.disabled = false;
+        driveQuestionInput.focus();
+    }
+});

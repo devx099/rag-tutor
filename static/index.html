@@ -41,6 +41,44 @@
             </p>
         </section>
 
+
+        <section class="drive-section">
+            <h2>Google Drive Knowledge Base</h2>
+            <p class="status">
+                Synchronize documents from your configured Google Drive folder.
+            </p>
+
+            <button type="button" id="drive-sync-button">
+                Sync Google Drive
+            </button>
+
+            <p id="drive-sync-status" class="status" aria-live="polite">
+                Drive has not been synchronized in this session.
+            </p>
+
+            <form id="drive-question-form">
+                <input
+                    type="text"
+                    id="drive-question-input"
+                    placeholder="Ask a question about your Drive documents..."
+                    required
+                >
+                <button type="submit" id="drive-ask-button">
+                    Ask
+                </button>
+            </form>
+
+            <div
+                id="drive-chat-messages"
+                class="chat-messages"
+                aria-live="polite"
+            >
+                <p class="placeholder">
+                    Your Google Drive conversation will appear here.
+                </p>
+            </div>
+        </section>
+
         <section class="chat-section">
             <h2>Ask your tutor</h2>
 

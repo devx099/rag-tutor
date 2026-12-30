@@ -172,3 +172,34 @@ button:disabled {
     background: #e9e9e9;
     border-radius: 6px;
 }
+
+
+/* Google Drive interface */
+.drive-section {
+    border-color: #cbd5e1;
+}
+
+.drive-section > .status {
+    line-height: 1.5;
+}
+
+#drive-sync-button {
+    margin-top: 8px;
+}
+
+#drive-sync-status {
+    overflow-wrap: anywhere;
+    margin-top: 14px;
+}
+
+#drive-question-form {
+    margin: 18px 0;
+}
+
+#drive-chat-messages {
+    min-height: 120px;
+}
+
+#drive-chat-messages .sources {
+    padding-left: 22px;
+}
