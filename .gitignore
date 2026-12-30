@@ -26,3 +26,13 @@ data/documents/Sound.pdf
 # Editors
 .idea/
 .vscode/
+
+credentials.json
+token.json
+
+# Google Drive integration
+data/drive_cache/
+data/nimbus_test/
+
+# Local history
+.Rhistory
