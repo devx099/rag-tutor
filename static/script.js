@@ -318,35 +318,19 @@ driveSyncButton.addEventListener("click", async () => {
 
         const data = await readDriveResponse(response);
 
-        const indexed = data.indexed || [];
-        const unchanged = data.unchanged || [];
         const skipped = data.skipped || [];
-        const removed = data.removed || [];
-        const updated = data.metadata_updated || [];
 
         driveSyncStatus.textContent =
-            `Sync completed. ${data.total_drive_files} Drive files checked. ` +
-            `${indexed.length} indexed, ` +
-            `${unchanged.length} unchanged, ` +
-            `${updated.length} metadata updates, ` +
-            `${removed.length} removed, ` +
-            `${skipped.length} skipped. ` +
-            `${data.total_new_chunks} new chunks created.`;
+            `Google Drive sync completed. ` +
+            `${data.total_drive_files} files checked, ` +
+            `${skipped.length} skipped.`;
 
-        if (skipped.length > 0) {
-            const details = skipped
-                .map(file => `${file.file_name}: ${file.reason}`)
-                .join(" | ");
+            } catch (error) {
+                driveSyncStatus.textContent = `Sync failed: ${error.message}`;
 
-            driveSyncStatus.textContent += ` Skipped: ${details}`;
-        }
-
-    } catch (error) {
-        driveSyncStatus.textContent = `Sync failed: ${error.message}`;
-
-    } finally {
-        driveSyncButton.disabled = false;
-    }
+            } finally {
+                driveSyncButton.disabled = false;
+            }
 });
 
 
